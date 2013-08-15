@@ -1,5 +1,5 @@
 ## Unity C Test Framework ##
-We will be using the Unity testing framework for C. [https://github.com/ThrowTheSwitch/Unity][http://throwtheswitch.org/]
+We will be using the [Unity testing framework](http://throwtheswitch.org/) for C. [https://github.com/ThrowTheSwitch/Unity]
 
 Every test will call a user-supplied function before and after the test.  Here are declarations for these functions:
 ```
@@ -35,7 +35,7 @@ The ruby script will pull out any function starting with `test` and add it to th
 
 ## CMake Testing Support ##
 
-This solution started with [http://www.danielsprogramming.com/?p=568 this] link.
+This solution started with [this](http://www.danielsprogramming.com/?p=568) link.
 
 Start by creating a model with a CMakeLists.txt file that looks like the following:
 
