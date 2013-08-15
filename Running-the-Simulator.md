@@ -146,15 +146,20 @@ TW GVT Statistics: MPI AllReduce
 ## Options ##
 
 ### ROSS Kernel Options ###
+
 #### --synch={1,2,3} ####
 The `synch` option can take the following values:
 * 1 (sequential): Instructs ROSS to use a sequential engine, i.e. the simulation will consist of only one processor (PE).  
 * 2 (conservative): Instructs ROSS to use a conservative engine, i.e. all LPs will have the same notion of virtual time.  
 * 3 (optimistic): Instructs ROSS to use an optimistic engine, i.e. LPs can have varying notions of virtual time, though rollbacks will be possible and a reverse event handler will be required in this case.
+
 #### --nkp=n ####
 * `nkp` specifies the number of Kernel Processes (KPs) we have per Processing Element (PE).  LPs are mapped onto KPs which aggregate the events processed by those LPs.
+
 #### --end=ts ####
 * `end` specifies the final timestamp to process.  Discrete event simulations (typically) schedule a new event from within the event handler.  Therefore, in the general case, it will never stop unless the simulator notices that it has simulated past the point of interest.
+
 #### --batch=n ####
+
 #### --memory=n ####
 * `memory` specifies the amount of additional memory to allocate.  This helps during simulations as we never dynamically allocate memory at runtime; we just perform a GVT and reclaim event memory.  If you see a high number in the "Forced GVT" output above, try increasing this value.  A good starting value for _n_ would be 2 * batch * GVT.
