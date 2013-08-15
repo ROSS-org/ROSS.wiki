@@ -1,15 +1,15 @@
 ## Template ##
 
-If you want to create your own model for use within ROSS, you'll first have to create some files within the ROSS codebase. For a skeleton model with some details about advanced features please see [http://github.com/gonsie/ROSS-model ROSS-model] to use as a starting point.  Once your newly created model files exist, make your way through the remainder of this page to customize your model to your specific needs.
+If you want to create your own model for use within ROSS, you'll first have to create some files within the ROSS codebase. For a skeleton model with some details about advanced features please see [ROSS-model](http://github.com/gonsie/ROSS-model) to use as a starting point.  Once your newly created model files exist, make your way through the remainder of this page to customize your model to your specific needs.
 
 ## The Basics ##
 
 Before any simulation can take place, we must first construct our simulation model.  This mainly consists of the events that take place in the system along with associated variables used to maintain the state of the system.  Let's build a simple airport simulation together to walk you through these steps.
 
-We'll borrow an example application from Fujimoto's __Parallel and Distributed Simulation Systems__.  Four variables are needed:
-* __InTheAir__ is the number of aircraft in the process of landing or circling a given airport
-* __OnTheGround__ is the number of aircraft that have landed
-* __RunwayFree__ is a (binary) variable indicating whether or not a runway is in use by a landing aircraft
+We'll borrow an example application from Fujimoto's _Parallel and Distributed Simulation Systems_.  Four variables are needed:
+* _InTheAir_ is the number of aircraft in the process of landing or circling a given airport
+* _OnTheGround_ is the number of aircraft that have landed
+* _RunwayFree_ is a (binary) variable indicating whether or not a runway is in use by a landing aircraft
 * __NumLanded__ is the number of aircraft that have landed (for book keeping purposes)
 
 These variables are represented within a struct containing data pertinent to a given airport:
@@ -23,9 +23,9 @@ typedef struct {
 ```
 
 Further, the following events are required:
-* __arrival event__ - an aircraft has arrived at the airport
-* __landed event__ - and aircraft has landed
-* __departure event__ - an aircraft has left the airport
+* _arrival event_ - an aircraft has arrived at the airport
+* _landed event_ - and aircraft has landed
+* _departure event_ - an aircraft has left the airport
 
 These events are represented in code by an enum:
 ```
