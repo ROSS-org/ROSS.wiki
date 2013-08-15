@@ -10,7 +10,7 @@ We'll borrow an example application from Fujimoto's _Parallel and Distributed Si
 * _InTheAir_ is the number of aircraft in the process of landing or circling a given airport
 * _OnTheGround_ is the number of aircraft that have landed
 * _RunwayFree_ is a (binary) variable indicating whether or not a runway is in use by a landing aircraft
-* __NumLanded__ is the number of aircraft that have landed (for book keeping purposes)
+* _NumLanded_ is the number of aircraft that have landed (for book keeping purposes)
 
 These variables are represented within a struct containing data pertinent to a given airport:
 ```
