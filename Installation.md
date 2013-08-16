@@ -2,7 +2,7 @@
 ROSS can be installed quickly by following these simple steps:
 - Download the source:
 
-  `git clone https://github.com/gonsie/ROSS.git`
+  `git clone https://github.com/carothersc/ROSS.git`
 
 - Create a new rossnet-build directory:
 
