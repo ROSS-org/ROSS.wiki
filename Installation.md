@@ -6,11 +6,11 @@ ROSS can be installed quickly by following these simple steps:
 
 - Create a new rossnet-build directory:
 
-  `mkdir rossnet-build`
+  `mkdir ross-build`
 
 - Change directories to rossnet-build:
 
-  `cd rossnet-build`
+  `cd ross-build`
 
 - Set the following variables
 
@@ -38,7 +38,7 @@ Once everything has built correctly, we can construct a simple model as an examp
 - Change to your project directory on either the large or small 
 - Download the source from svn 
 
-  `git clone https://github.com/gonsie/ROSS.git`
+  `git clone https://github.com/carothersc/ROSS.git`
 
 - Login to the Front End Node
 
@@ -47,9 +47,9 @@ Once everything has built correctly, we can construct a simple model as an examp
 - Change to the directory you downloaded ROSS to
 - Create and change to a build directory
 
-  `mkdir rossnet-build`
+  `mkdir ross-build`
 
-  `cd rossnet-build`
+  `cd ross-build`
 
 - If using the BGQ:
 
