@@ -1,6 +1,6 @@
 ## Template ##
 
-If you want to create your own model for use within ROSS, you'll first have to create some files within the ROSS codebase. For a skeleton model with some details about advanced features please see [ROSS-model](http://github.com/gonsie/ROSS-model) to use as a starting point.  Once your newly created model files exist, make your way through the remainder of this page to customize your model to your specific needs.
+If you want to create your own model for use within ROSS, you'll first have to create some files within the ROSS codebase. For a skeleton model with some details about advanced features please see [ROSS-model](http://github.com/gonsie/ROSS-model) to use as a starting point.  Once your newly created model files exist, you need to create a symlink from that directory into ROSS/ross/models.  At this point, you're ready to re-run the CMake command from the [[Installation]] page.
 
 ## The Basics ##
 
