@@ -19,9 +19,11 @@ ROSS can be installed quickly by following these simple steps:
   `export CC=mpicc`
 
 - We use [CMake](http://www.cmake.org) to build rossnet.  **Make sure it is installed.** Then do one of:
- - To build ROSS with ROSS models as most students will do, use the command:
+ - To build ROSS with ROSS models as most students will do, run the commands:
 
    `cmake -DROSS_BUILD_MODELS=ON ../ROSS`
+
+   `make`
 
  - Or if you would prefer to build ROSS without the models, run the build-script shell script, located within the rossnet directory:
 
