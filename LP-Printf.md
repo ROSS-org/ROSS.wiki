@@ -10,6 +10,8 @@ Note 1: any `tw_output()` calls are associated with the event being processed.
 
 Note 2: multiple outputs can be attached to the same event.
 
+Note 3: output will always be in-order from an LP-perspective though the messages may be out-of-order from a global perspective.  You may wish to include a timestamp for sorting.
+
 Sample Code:
 
     void event_handler (state *s, tw_bf *bf, message *in_msg, tw_lp *lp) {
