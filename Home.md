@@ -14,7 +14,7 @@ To achieve high parallel performance, ROSS uses a technique call Reverse Computa
 * [[Tips & Tricks]]
 * [[Testing]]
 * [[Results]]
-* [ROSS Doxygen Documentation](http://odin.cs.rpi.edu/doxygen/)
+* [ROSS Doxygen Documentation](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/)
 * [ROSS-model template](http://github.com/gonsie/ROSS-model)
 * [Browse the Code](http://github.com/gonsie/ROSS)
 * [[LP-Printf]]
