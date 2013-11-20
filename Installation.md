@@ -38,9 +38,7 @@ Once everything has built correctly, we can construct a simple model as an examp
 ## Running on [CCNI Blue Gene](https://ccni.rpi.edu/wiki/index.php/16_Rack_CCNI_Blue_Gene)
 - Login to the landing pad
 - Change to your project directory on either the large or small 
-- Download the source from svn 
-
-  `git clone https://github.com/carothersc/ROSS.git`
+- Download the source from git hub using [these directions](http://gonsie.com/notes/bgq-git-repos.html)
 
 - Login to the Front End Node
 
