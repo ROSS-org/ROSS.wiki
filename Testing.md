@@ -10,7 +10,7 @@ void setUp(void);
 
 Mine do nothing, but they may be useful depending on your test dependencies.
 
-Finally, you need something to test.  You can test anything you like with Unity.  There are too many options to list here, see [unity.h](http://odin.cs.rpi.edu/doxygen/unity_8h.html) for the full list.
+Finally, you need something to test.  You can test anything you like with Unity.  There are too many options to list here, see [unity.h](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/unity_8h.html) for the full list.
 
 At any rate, here is my olsr-test.c file in its entirety:
 ```
