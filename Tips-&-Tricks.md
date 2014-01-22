@@ -7,6 +7,7 @@
 * You can view what CMake is doing by building like this: `make VERBOSE=1`
 * When using bit fields for reverse events be sure to zero them out in the forward event handler: `*(int *) bf = (int) 0;`
 * Be sure to set g_tw_nlp, g_tw_nkp, and maybe nkp_per_pe. You probably want to write your own mapping too.
+* Ensure that your model has enough event memory to initialize and run to completion.  Make sure and set [g_tw_events_per_pe](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/ross-global_8c.html#a1fc2c29fa40863d7016dd2221241757e) appropriately.  A good rule of thumb is 2 * [batch](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/ross-global_8c.html#ad2b9212f634d736cfcdf03b9a3b3a818) * [GVT](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/ross-global_8c.html#ad188f65402a3bc8f2751e3f653849bc3).  Sometimes it helps to have an additive value to increase the event count by tighter increments.  See [optimistic_memory](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/rnf_2modules_2application_2phold_2phold_8c.html#a6ecc774eca445e078adacc9300c0e9ca) in the phold model.
 
 ## Using ROSS with Xcode ##
 CMake can be used to generate projects for various IDEs. Here is the Xcode example:
