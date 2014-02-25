@@ -147,11 +147,12 @@ TW GVT Statistics: MPI AllReduce
 
 ### ROSS Kernel Options ###
 
-#### --synch={1,2,3} ####
+#### --synch={1,2,3,4} ####
 The `synch` option can take the following values:
 * 1 (sequential): Instructs ROSS to use a sequential engine, i.e. the simulation will consist of only one processor (PE).  
 * 2 (conservative): Instructs ROSS to use a conservative engine, i.e. all LPs will have the same notion of virtual time.  
 * 3 (optimistic): Instructs ROSS to use an optimistic engine, i.e. LPs can have varying notions of virtual time, though rollbacks will be possible and a reverse event handler will be required in this case.
+* 4 (optimistic debug): Executes ROSS in a serial simulation until it runs out of memory. Then it rolls every message back. This can be used to test rollback functions.
 
 #### --nkp=n ####
 * `nkp` specifies the number of Kernel Processes (KPs) we have per Processing Element (PE).  LPs are mapped onto KPs which aggregate the events processed by those LPs.
