@@ -4,11 +4,11 @@ ROSS can be installed quickly by following these simple steps:
 
   `git clone https://github.com/carothersc/ROSS.git`
 
-- Create a new rossnet-build directory:
+- Create a new ross-build directory:
 
   `mkdir ross-build`
 
-- Change directories to rossnet-build:
+- Change directories to ross-build:
 
   `cd ross-build`
 
@@ -18,7 +18,7 @@ ROSS can be installed quickly by following these simple steps:
 
   `export CC=mpicc`
 
-- We use [CMake](http://www.cmake.org) to build rossnet.  **Make sure it is installed.** Then do one of:
+- We use [CMake](http://www.cmake.org) to build ROSS.  **Make sure it is installed.** Then do one of:
  - To build ROSS with ROSS models as most students will do, run the commands:
 
    `cmake -DROSS_BUILD_MODELS=ON ../ROSS`
