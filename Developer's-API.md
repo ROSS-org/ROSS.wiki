@@ -1,3 +1,6 @@
+These guide lines are for ROSS developers. 
+Model developers should not need to know these specifics, but may find this to be a useful reference.
+
 ## Coding Standards
 
 - Global variables begin with a `g`
