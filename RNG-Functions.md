@@ -16,7 +16,6 @@ This is used to support multiple RNGs per LP.
 
 ##### `long tw_rand_integer(tw_rng_stream * g, long low, long high)`
 returns a uniform random number between the ranges of `low` to `high` inclusive. 
-In the case of multiple RNGs per LP, you index the RNG with the LP id times the `g_tw_nRNG_per_lp` plus the RNG offset.
 
 ##### `long tw_rand_binomial(tw_rng_stream *g, long N, double P)`
 returns the number of successes (i.e., less than probability *P*) of the *N* Bernoulli trials.
