@@ -1,0 +1,54 @@
+The base uniform RNG is based on L'Ecuyer's Combined Linear Congruential Generator.  
+For all RNG functions, the LP identifier (lpid) is used to determine which set of seeds is to be used. 
+In this simulator engine, each LP is given its own set of seeds to prevent correlations among seeds. 
+The seeds are approximately `2^70` calls apart. 
+The overall period of this generator is `2^121`.
+
+The RNG seeds are initialized based on a seed jumping technique that is possible with this generator. 
+The technique is extremely fast. 
+It is much faster than reading a file of pre-generated seeds. 
+Additionally, when you want to have 100K or even 1 million LP simulations, such seed files are not very practical.
+
+### `g_tw_nRNG_per_lp`
+User set variable that contains the number of RNGs per LP. 
+This is used to support multiple RNGs per LP. 
+*The default value is 1.*
+
+### `long tw_rand_integer(tw_rng_stream * g, long low, long high)`
+returns a uniform random number between the ranges of `low` to `high` inclusive. 
+In the case of multiple RNGs per LP, you index the RNG with the LP id times the `g_tw_nRNG_per_lp` plus the RNG offset.
+
+### `extern long tw_rand_binomial(tw_rng_stream *g, long N, double P)`
+returns the number of successes (i.e., less than probability *P*) of the *N* Bernoulli trials.
+
+### `extern double tw_rand_exponential(tw_rng_stream *g, double Lambda)`
+returns a exponentially distributed random number with mean, `Lambda`.
+
+### `extern double tw_rand_gamma(tw_rng_stream *g, double shape, double scale)`
+returns a Gamma distributed random number of a
+particular shape and scale.
+
+### `extern long tw_rand_geometric(tw_rng_stream *g, double P)`
+returns the number of trials up to and including the first success (i.e.,
+less than probability $P$).
+
+### `extern double tw_rand_normal01(tw_rng_stream *g)`
+returns a *unit* or standard normal distributed random number,
+where the mean and standard deviation of the distribution are 0 and 1 respectively.
+
+### `extern double tw_rand_normal_sd(tw_rng_stream *g, double Mu, double Sd)`
+returns a normal distributed random number where the mean is `Mu` and the standard deviation is `Sd`.
+
+### `extern double tw_rand_pareto(tw_rng_stream *g, double scale, double shape)`
+returns a Pareto distributed random number of a particular shape. 
+The `scale` parameter is used to adjust it to fit a particular mean. 
+The mean of the distribution is *shape/shape-1*.
+
+### `extern long tw_rand_poisson(tw_rng_stream *g, double Lambda)`
+returns the number of arrivals in a given time period *t* assuming some average arrival rate, *Lambda*.
+
+### `void tw_rand_reverse_unif(tw_rng_stream *g)` 
+this routine is used to reverse or undo the uniform part of the RNG exactly one call. 
+Thus, for distributions that make multiple calls to the RNG, you will need to save that information and call this function that many times in order to restore the RNG seeds to the state prior to the execution of this event. 
+This routine is to only be used for reverse execution. 
+It should not be used in the forward execution of the simulation.
