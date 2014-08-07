@@ -3,6 +3,7 @@ For all RNG functions, the LP identifier (lpid) is used to determine which set o
 In this simulator engine, each LP is given its own set of seeds to prevent correlations among seeds. 
 The seeds are approximately `2^70` calls apart. 
 The overall period of this generator is `2^121`.
+When using multiple RNGs, the tw_rng_stream variable is an array which can be indexed. 
 
 The RNG seeds are initialized based on a seed jumping technique that is possible with this generator. 
 The technique is extremely fast. 
@@ -28,8 +29,7 @@ returns a Gamma distributed random number of a
 particular shape and scale.
 
 ##### `long tw_rand_geometric(tw_rng_stream *g, double P)`
-returns the number of trials up to and including the first success (i.e.,
-less than probability $P$).
+returns the number of trials up to and including the first success (i.e., less than probability `P`).
 
 ##### `double tw_rand_normal01(tw_rng_stream *g)`
 returns a *unit* or standard normal distributed random number,
