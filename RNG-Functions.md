@@ -10,12 +10,16 @@ The technique is extremely fast.
 It is much faster than reading a file of pre-generated seeds. 
 Additionally, when you want to have 100K or even 1 million LP simulations, such seed files are not very practical.
 
+#### Global Variables
+
 ##### `g_tw_nRNG_per_lp`
 User set variable that contains the number of RNGs per LP. 
 This is used to support multiple RNGs per LP. 
 *The default value is 1.*
 NOTE: this variable must be constant across all PEs/MPI-processes/LP-types in the system.
 If not, there is a risk for seed collisions. 
+
+#### Functions for random distributions
 
 ##### `long tw_rand_integer(tw_rng_stream * g, long low, long high)`
 returns a uniform random number between the ranges of `low` to `high` inclusive. 
@@ -47,6 +51,8 @@ The mean of the distribution is *shape/shape-1*.
 
 ##### `long tw_rand_poisson(tw_rng_stream *g, double Lambda)`
 returns the number of arrivals in a given time period *t* assuming some average arrival rate, *Lambda*.
+
+#### Function for reverse computation
 
 ##### `void tw_rand_reverse_unif(tw_rng_stream *g)` 
 this routine is used to reverse or undo the uniform part of the RNG exactly one call. 
