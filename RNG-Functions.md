@@ -14,6 +14,8 @@ Additionally, when you want to have 100K or even 1 million LP simulations, such 
 User set variable that contains the number of RNGs per LP. 
 This is used to support multiple RNGs per LP. 
 *The default value is 1.*
+NOTE: this variable must be constant across all PEs/MPI-processes/LP-types in the system.
+If not, there is a risk for seed collisions. 
 
 ##### `long tw_rand_integer(tw_rng_stream * g, long low, long high)`
 returns a uniform random number between the ranges of `low` to `high` inclusive. 
