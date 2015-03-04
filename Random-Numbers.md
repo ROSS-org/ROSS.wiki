@@ -11,7 +11,7 @@ It is much faster than reading a file of pre-generated seeds.
 Additionally, when you want to have 100K or even 1 million LP simulations, such seed files are not very practical.
 
 #### How to use the new RNG functionality
-As of b5235de113a34788d7f00f6b7d1e831ff3f63cd6 each RNG has a member holding the number of random numbers it has generated.  This is required for delta encoding and has the potential to help model developers reverse their RNG calls correctly.  Example usage follows.
+As of [b5235de113](https://github.com/carothersc/ROSS/commit/b5235de113a34788d7f00f6b7d1e831ff3f63cd6) each RNG has a member holding the number of random numbers it has generated.  This is required for delta encoding and has the potential to help model developers reverse their RNG calls correctly.  Example usage follows.
 
     // Put this at the top of your event handler
     long start_count = lp->rng->count;
