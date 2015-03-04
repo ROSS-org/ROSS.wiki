@@ -24,7 +24,7 @@ We need something similar to the block above to retain our RNG count before exec
 Similarly, we need to save our (local, i.e. per this message) RNG count within the message itself so it can be "un-called" the appropriate number of times.
 
     // Put this in your reverse event handler
-    long count = m->rng_count;
+    long count = msg->rng_count;
     while (count--) {
         tw_rand_reverse_unif(lp->rng);
     }
