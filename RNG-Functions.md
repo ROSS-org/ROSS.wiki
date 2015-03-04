@@ -21,6 +21,10 @@ If not, there is a risk for seed collisions.
 
 #### Functions for random distributions
 
+##### `double tw_rand_unif(tw_rng_stream * g)`
+returns a double between 0 and 1.
+*Note: this is actually a macro.*
+
 ##### `long tw_rand_integer(tw_rng_stream * g, long low, long high)`
 returns a uniform random number between the ranges of `low` to `high` inclusive. 
 
@@ -31,8 +35,8 @@ returns the number of successes (i.e., less than probability *P*) of the *N* Ber
 returns a exponentially distributed random number with mean, `Lambda`.
 
 ##### `double tw_rand_gamma(tw_rng_stream *g, double shape, double scale)`
-returns a Gamma distributed random number of a
-particular shape and scale.
+returns a Gamma distributed random number of a particular shape and scale.
+*WARNING: may need to be reversed more than once!*
 
 ##### `long tw_rand_geometric(tw_rng_stream *g, double P)`
 returns the number of trials up to and including the first success (i.e., less than probability `P`).
@@ -40,6 +44,7 @@ returns the number of trials up to and including the first success (i.e., less t
 ##### `double tw_rand_normal01(tw_rng_stream *g)`
 returns a *unit* or standard normal distributed random number,
 where the mean and standard deviation of the distribution are 0 and 1 respectively.
+*WARNING: may need to be reversed more than once!*
 
 ##### `double tw_rand_normal_sd(tw_rng_stream *g, double Mu, double Sd)`
 returns a normal distributed random number where the mean is `Mu` and the standard deviation is `Sd`.
@@ -51,11 +56,13 @@ The mean of the distribution is *shape/shape-1*.
 
 ##### `long tw_rand_poisson(tw_rng_stream *g, double Lambda)`
 returns the number of arrivals in a given time period *t* assuming some average arrival rate, *Lambda*.
+*WARNING: may need to be reverse more than once!*
 
 #### Function for reverse computation
 
-##### `void tw_rand_reverse_unif(tw_rng_stream *g)` 
+##### `double tw_rand_reverse_unif(tw_rng_stream *g)` 
 this routine is used to reverse or undo the uniform part of the RNG exactly one call. 
 Thus, for distributions that make multiple calls to the RNG, you will need to save that information and call this function that many times in order to restore the RNG seeds to the state prior to the execution of this event. 
 This routine is to only be used for reverse execution. 
 It should not be used in the forward execution of the simulation.
+*Note: this is actually a macro.*
