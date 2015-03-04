@@ -10,6 +10,27 @@ The technique is extremely fast.
 It is much faster than reading a file of pre-generated seeds. 
 Additionally, when you want to have 100K or even 1 million LP simulations, such seed files are not very practical.
 
+#### How to use the new RNG functionality
+As of b5235de113a34788d7f00f6b7d1e831ff3f63cd6 each RNG has a member holding the number of random numbers it has generated.  This is required for delta encoding and has the potential to help model developers reverse their RNG calls correctly.  Example usage follows.
+
+    // Put this at the top of your event handler
+    long start_count = lp->rng->count;
+
+We need something similar to the block above to retain our RNG count before executing the current event.
+
+    // Put this near (any) function exit
+    msg->rng_count = lp->rng->count - start_count;
+
+Similarly, we need to save our (local, i.e. per this message) RNG count within the message itself so it can be "un-called" the appropriate number of times.
+
+    // Put this in your reverse event handler
+    long count = m->rng_count;
+    while (count--) {
+        tw_rand_reverse_unif(lp->rng);
+    }
+
+Lastly, put the above code in your reverse event handler.  Some ROSS RNG functions make multiple internal calls to the `rng_gen_val()` function.  These counters already deal with this scenario.
+
 #### Global Variables
 
 - `g_tw_nRNG_per_lp`
