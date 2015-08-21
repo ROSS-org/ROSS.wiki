@@ -1,14 +1,65 @@
-The base uniform RNG is based on L'Ecuyer's Combined Linear Congruential Generator.  
-For all RNG functions, the LP identifier (lpid) is used to determine which set of seeds is to be used. 
-In this simulator engine, each LP is given its own set of seeds to prevent correlations among seeds. 
-The seeds are approximately `2^70` calls apart. 
-The overall period of this generator is `2^121`.
-When using multiple RNGs, the tw_rng_stream variable is an array which can be indexed. 
+# ALERT: This pages is currently under construction!
 
-The RNG seeds are initialized based on a seed jumping technique that is possible with this generator. 
-The technique is extremely fast. 
-It is much faster than reading a file of pre-generated seeds. 
+**We are updating this documentation to reflect the current API and best practices for model development.
+Please check back soon for more coherent information.**
+
+# Implementation
+
+ROSS's reversible random number generator is based on L'Ecuyer's Combined Linear Congruential Generator (see the [implementation paper](http://www.sciencedirect.com/science/article/pii/S0378475497000529) or the [wikipedia article](https://en.wikipedia.org/wiki/Combined_Linear_Congruential_Generator)).
+On top of this implementation, ROSS adds the ability to "rewind" the RNG, a functionality needed for reverse computation.
+
+# Seeding
+
+The base RNG needs a single seed, one that should be identically set on each MPI-rank (see the example below which is taken from the [rng model](http://github.com/carothersc/ROSS-Models/tree/master/rng)).
+This seed sets the "0-spot" for the simulation within the RNGs period of 2^121 values.
+By using the same seed in two different simulations, ROSS models are deterministic.
+
+Each LP within a simulation gets its own stream of random numbers (or multiple streams if needed).
+We do this through *seed-jumping*.
+Starting at the 0-spot for the simulation, each individual LP RNG make jumps ahead in the overall RNG stream, each jump is approximately 2^70 calls apart.
+The number of jumps ahead is determined by the LP ID and the g_tw_nRNG_per_lp variable.
+The seed-jumping technique is extremely fast, much faster than reading a file of pre-generated seeds. 
 Additionally, when you want to have 100K or even 1 million LP simulations, such seed files are not very practical.
+
+## Seed Specification
+
+A simulation seed is set by 4, 32-bit values.
+
+ROSS's default seed is `int32_t seed[4] = { 11111111, 22222222, 33333333, 44444444 }`.
+
+All valid seeds, specified by `s = { s1, s2, s3, s4 }`, are defined such that:
+```
+1 <= s1 <= 2147483646
+1 <= s2 <= 2147483542
+1 <= s3 <= 2147483422
+1 <= s4 <= 2147483322
+```
+
+## Example
+
+ROSS includes a default seed, thus a model developer does not need to do anything to seed the RNG.
+
+When a simulation requires a different RNG stream, the model can change the initial simulation seed.
+To change the seed, a model must set `g_tw_rng_seed` before the call to `tw_init`, like so:
+```
+int model_main (int argc, char *argv[]) {
+    int32_t local_seed[] = { 5555, 6666, 7777, 8888 };
+    g_tw_rng_seed = local_seed;
+    tw_init(&argc, &argv);
+    ...
+```
+
+# Model Development
+
+## Initialization
+
+### Multiple RNGs per LP
+
+## Generating Random Numbers
+
+## Reversing
+
+# ALERT: old content below
 
 #### How to use the new RNG functionality
 As of [b5235de113](https://github.com/carothersc/ROSS/commit/b5235de113a34788d7f00f6b7d1e831ff3f63cd6) each RNG has a member holding the number of random numbers it has generated.  This is required for delta encoding and has the potential to help model developers reverse their RNG calls correctly.  Example usage follows.
