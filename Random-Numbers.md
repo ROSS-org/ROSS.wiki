@@ -65,6 +65,48 @@ returns the number of arrivals in a given time period *t* assuming some average 
 
 ## Reversing
 
+As of [b5235de113](https://github.com/carothersc/ROSS/commit/b5235de113a34788d7f00f6b7d1e831ff3f63cd6) each RNG has a member holding the number of random numbers it has generated.
+This is required for delta encoding and should be used by model developers to reverse their RNG calls correctly.
+
+
+### Example
+
+#### Forward Event Handler
+
+Each message struct should contain a variable `long rng_count` which will be used to save the number of random numbers generated during forward event execution.
+Each event handler should start with the following:
+
+```
+    // Put this at the top of your event handler
+    long start_count = lp->rng->count;
+```
+
+Every exit from the event handler should include (think about using a `goto` statement if the model logic is complicated):
+
+```
+    // Put this near (any) function exit
+    msg->rng_count = lp->rng->count - start_count;
+```
+
+#### Reverse Event Handler
+
+To reset the LP's rng during a reverse event, use the following code snippet:
+
+```
+    // Put this in your reverse event handler
+    long count = msg->rng_count;
+    while (count--) {
+        tw_rand_reverse_unif(lp->rng);
+    }
+```
+
+### Warning
+
+If you need to use a random number to determine a branch during forward execution, you may need to use the same random number to determine a branch during reverse execution.
+In this situation, the basic method described here won't help...
+It is recommended that you try using a bit field variable.
+Another option for reversing the RNG is described in the *Advanced Usage* section.
+
 # Advanced Usage
 
 ## Multiple RNGs per LP
@@ -121,36 +163,23 @@ int model_main (int argc, char *argv[]) {
     ...
 ```
 
-# ALERT: old content below
+## Details on Random Number Generation and Reversal
 
-#### How to use the new RNG functionality
-As of [b5235de113](https://github.com/carothersc/ROSS/commit/b5235de113a34788d7f00f6b7d1e831ff3f63cd6) each RNG has a member holding the number of random numbers it has generated.  This is required for delta encoding and has the potential to help model developers reverse their RNG calls correctly.  Example usage follows.
+This section describes, in detail, the implementation of ROSS's RNG.
+These functions are **NOT** part of the API and do not need to be understood by the typical model developer.
 
-    // Put this at the top of your event handler
-    long start_count = lp->rng->count;
+### Generation
 
-We need something similar to the block above to retain our RNG count before executing the current event.
+The API functions for generating random numbers in a distribution (described above) each make one or more calls to the ROSS API marco `double tw_rand_unif(tw_rng_stream *g)` which wraps the CLCG-4 function `double rng_gen_val(tw_rng_stream *g)`.
 
-    // Put this near (any) function exit
-    msg->rng_count = lp->rng->count - start_count;
+It is important to note that some ROSS random distribution functions make multiple internal calls to the `rng_gen_val()` function.
 
-Similarly, we need to save our (local, i.e. per this message) RNG count within the message itself so it can be "un-called" the appropriate number of times.
+### Reversal
 
-    // Put this in your reverse event handler
-    long count = msg->rng_count;
-    while (count--) {
-        tw_rand_reverse_unif(lp->rng);
-    }
-
-Lastly, put the above code in your reverse event handler.  Some ROSS RNG functions make multiple internal calls to the `rng_gen_val()` function.  These counters already deal with this scenario.
-
-
-
-#### Function for reverse computation
-
-- `double tw_rand_reverse_unif(tw_rng_stream *g)` 
-this routine is used to reverse or undo the uniform part of the RNG exactly one call. 
+The reverse of `rng_gen_val` is the function `double rng_gen_reverse_val(tw_rng_stream * g)`, which is wrapped by the ROSS API macro `double tw_rand_reverse_unif(tw_rng_stream *g)`.
+This routine is used to reverse the RNG stream exactly one call. 
 Thus, for distributions that make multiple calls to the RNG, you will need to save that information and call this function that many times in order to restore the RNG seeds to the state prior to the execution of this event. 
-This routine is to only be used for reverse execution. 
-It should not be used in the forward execution of the simulation.
-*Note: this is actually a macro.*
+
+It is possible for a model developer to "undo" their own forward calls to `tw_rand_unif` with reverse calls of `tw_rand_reverse_unif`.
+This can be helpful in models with a complicated control flow, or with a branch determined by a random number.
+In fact, this used to be only way of doing so and several models still use this method.
