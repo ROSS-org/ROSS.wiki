@@ -1,8 +1,3 @@
-# ALERT: This pages is currently under construction!
-
-**We are updating this documentation to reflect the current API and best practices for model development.
-Please check back soon for more coherent information.**
-
 # Implementation
 
 ROSS's reversible random number generator is based on L'Ecuyer's Combined Linear Congruential Generator (see the [implementation paper](http://www.sciencedirect.com/science/article/pii/S0378475497000529) or the [wikipedia article](https://en.wikipedia.org/wiki/Combined_Linear_Congruential_Generator)).
@@ -183,3 +178,4 @@ Thus, for distributions that make multiple calls to the RNG, you will need to sa
 It is possible for a model developer to "undo" their own forward calls to `tw_rand_unif` with reverse calls of `tw_rand_reverse_unif`.
 This can be helpful in models with a complicated control flow, or with a branch determined by a random number.
 In fact, this used to be only way of doing so and several models still use this method.
+The only caveat is that some ROSS API random functions call `tw_rand_unif` more than once and thus may require multiple `tw_rand_reverse_unif` to undo.
