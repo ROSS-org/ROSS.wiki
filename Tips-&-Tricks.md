@@ -14,9 +14,6 @@ CMake can be used to generate projects for various IDEs. Here is the Xcode examp
 * Make a build directory for your project and change to it
  * `mkdir rossnet-xcode`
  * `cd rossnet-xcode`
-* Set various environment variables
- * `ARCH=x86_64`
- * `CC=mpicc`
 * Use cmake to generate the project
  * `cmake -G Xcode ../rossnet/trunk/`
 * Open the project in Xcode
