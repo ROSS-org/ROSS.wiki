@@ -12,12 +12,6 @@ ROSS can be installed quickly by following these simple steps:
 
   `cd ross-build`
 
-- Set the following variables
-
-  `export ARCH=x86_64`
-
-  `export CC=mpicc`
-
 - We use [CMake](http://www.cmake.org) to build ROSS.  **Make sure it is installed.** Then do one of:
  - To build ROSS with ROSS models as most students will do, run the commands:
 
@@ -34,6 +28,9 @@ ROSS can be installed quickly by following these simple steps:
    `make test` **All of the tests should pass**
 
 Once everything has built correctly, we can construct a simple model as an example on how to use the ROSS framework.  Continue on to the section [[Constructing the Model]] or you can jump straight to the section [[Running the Simulator]] and skip a little background on developing models.
+
+## Common Issues
+- If MPI cannot be found by CMake, a workaround is to set the environment variable `CC=mpicc` (or the name of the mpi compiler on your system) before running the cmake command.
 
 ## Running on [CCNI Blue Gene](https://ccni.rpi.edu/wiki/index.php/16_Rack_CCNI_Blue_Gene)
 - Login to the landing pad
@@ -56,10 +53,6 @@ Once everything has built correctly, we can construct a simple model as an examp
   `module load xl` (must be done before the next step)
 
 - Set the following variables
-
-  `ARCH=bgl` or `ARCH=bgq`
-
-  `CC=mpixlc`
 
   `PATH=$PATH:/gpfs/small/RSNT/shared/usr/local/bin`
 
