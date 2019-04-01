@@ -21,7 +21,7 @@ When new features are *officially* released (that is, merged into mainline ROSS)
 * [[Installation]]
 * [[Constructing the Model]]
 * [[Running the Simulator]]
-* [[Tips & Tricks]]
+* [Tips & Tricks](https://github.com/ROSS-org/ROSS/wiki/Tips-&-Tricks)
 * [[Testing]]
 * [[Results]]
 * [ROSS Doxygen Documentation](http://carothersc.github.io/ROSS/ROSS-docs/docs/html/)
